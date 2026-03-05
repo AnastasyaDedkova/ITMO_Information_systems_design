@@ -1,0 +1,29 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<h2>Личный кабинет</h2>
+{% if application %}
+    <h3>Ваша заявка</h3>
+    <table class="table table-bordered">
+        <tr><th>Название проекта</th><td>{{ application.title }}</td></tr>
+        <tr><th>Тип проекта</th><td>{{ application.get_project_type_display }}</td></tr>
+        <tr><th>Направление</th><td>{{ application.get_direction_display }}</td></tr>
+        <tr><th>Аннотация</th><td>{{ application.abstract|linebreaks }}</td></tr>
+        <tr>
+            <th>Файл презентации</th>
+            <td><a href="{{ application.presentation_file.url }}" target="_blank">Скачать</a></td>
+        </tr>
+        <tr>
+            <th>Файл описания</th>
+            <td><a href="{{ application.description_file.url }}" target="_blank">Скачать</a></td>
+        </tr>
+        <tr><th>Дата создания</th><td>{{ application.created_at|date:"d.m.Y H:i" }}</td></tr>
+        <tr><th>Дата изменения</th><td>{{ application.updated_at|date:"d.m.Y H:i" }}</td></tr>
+    </table>
+{% else %}
+    <p>У вас ещё нет заявки.</p>
+    <a href="{% url 'application_create' %}" class="btn btn-primary">Подать заявку</a>
+{% endif %}
+{% endblock %}
